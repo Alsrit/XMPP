@@ -1,5 +1,5 @@
 FROM prosody/prosody:latest
 COPY config/prosody.cfg.lua /etc/prosody/prosody.cfg.lua
 RUN prosodyctl install --server=https://modules.prosody.im/rocks/ turncredentials admin_web \
- && prosodyctl register user localhost userpass \
- && prosodyctl register admin localhost adminpass
+ && prosodyctl register user cg-formula.ru userpass \
+ && prosodyctl register admin cg-formula.ru adminpass
