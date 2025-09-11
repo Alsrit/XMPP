@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  prosody:
+    image: prosody/prosody:latest
+    ports:
+      - "5222:5222"
+      - "5280:5280"
+      - "5281:5281"
+    volumes:
+      - ./config/prosody.cfg.lua:/etc/prosody/prosody.cfg.lua:ro
+
+  coturn:
+    image: coturn/coturn:latest
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+    ports:
+      - "3478:3478"
+    volumes:
+      - ./config/turnserver.conf:/etc/coturn/turnserver.conf:ro
+
+  nginx:
+    image: nginx:alpine
+    depends_on:
+      - prosody
+    ports:
+      - "80:80"
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./web:/usr/share/nginx/html:ro

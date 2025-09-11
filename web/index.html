@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>XMPP Chat</title>
+  <script src="https://cdn.conversejs.org/latest/converse.min.js"></script>
+</head>
+<body>
+<script>
+  converse.initialize({
+    bosh_service_url: '/http-bind',
+    websocket_url: 'ws://'+location.host+'/xmpp-websocket',
+    show_controlbox_by_default: true,
+    allow_login: true
+  });
+</script>
+</body>
+</html>
