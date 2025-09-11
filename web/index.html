@@ -3,17 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <title>XMPP Chat</title>
-  <link rel="stylesheet" href="converse.min.css" />
-  <script src="converse.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.conversejs.org/dist/converse.min.css" />
+  <script src="https://cdn.conversejs.org/dist/converse.min.js"></script>
 </head>
 <body>
-<script>
-  converse.initialize({
-    bosh_service_url: '/http-bind',
-    websocket_url: 'ws://'+location.host+'/xmpp-websocket',
-    show_controlbox_by_default: true,
-    allow_login: true
-  });
-</script>
+  <script>
+    converse.initialize({
+      bosh_service_url: '/http-bind',
+      websocket_url: 'ws://'+location.host+'/xmpp-websocket',
+      view_mode: 'fullscreen'
+    });
+  </script>
 </body>
 </html>

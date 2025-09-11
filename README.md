@@ -4,8 +4,8 @@ This repository provides a simple Docker setup with:
 
 - **Prosody** – XMPP server
 - **Coturn** – TURN/STUN server
-- **Nginx** – serves a bundled web client and proxies BOSH/WebSocket
-- **Converse.js** – in-browser XMPP client (v12.0.0)
+- **Nginx** – serves the web client and proxies BOSH/WebSocket
+- **Converse.js** – in-browser XMPP client loaded from CDN
 
 ## Usage
 
@@ -22,7 +22,7 @@ This repository provides a simple Docker setup with:
    docker compose exec prosody prosodyctl register admin localhost password
    ```
 
-4. Open <http://localhost> in a browser and log in with the created account using the bundled Converse.js interface.
+4. Open <http://localhost> in a browser and log in with the Converse.js interface.
 
 5. Visit the Prosody admin interface at <https://localhost:5281/admin> and authenticate with the `admin@localhost` account (browser will warn about the self-signed certificate).
 
