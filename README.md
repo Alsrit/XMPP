@@ -18,9 +18,9 @@
    ```bash
    docker compose up -d
    ```
-4. Веб‑клиент доступен на <http://xmpp.cg-formula.ru>. Скрипты Converse.js загружаются из CDN, интерфейс по умолчанию русифицирован. Войдите тестовым пользователем `user@cg-formula.ru` с паролем `userpass`.
-5. Админ‑панель Prosody доступна на <http://xmpp.cg-formula.ru/admin>. Для входа используйте `admin@cg-formula.ru` / `adminpass`.
+4. Веб‑клиент доступен на <https://xmpp.cg-formula.ru>. Скрипты Converse.js загружаются из CDN, интерфейс по умолчанию русифицирован. Войдите тестовым пользователем `user@cg-formula.ru` с паролем `userpass`.
+5. Админ‑панель Prosody доступна на <https://xmpp.cg-formula.ru/admin>. Для входа используйте `admin@cg-formula.ru` / `adminpass`.
 
-   > Для HTTPS и выдачи TURN-учётных данных создайте DNS-записи вида `A cg-formula.ru`, `A xmpp.cg-formula.ru` и `A turn.cg-formula.ru`, получите сертификат на все имена и укажите его в конфигурации.
+   > Для работы по HTTPS и выдачи TURN-учётных данных создайте DNS-записи `A cg-formula.ru`, `A xmpp.cg-formula.ru` и `A turn.cg-formula.ru`. Получите TLS-сертификат и поместите файлы `fullchain.pem` и `privkey.pem` в каталог `config/certs/` — Nginx подключит их автоматически.
 
 Общая секретная фраза `changeme` используется для авторизации Prosody ↔ Coturn, а стандартные пароли `adminpass`/`userpass` предназначены только для тестов — замените их перед боевым использованием.
