@@ -1,29 +1,24 @@
-# XMPP Server Stack
+# Стек XMPP-сервера
 
-This repository provides a simple Docker setup with:
+Этот репозиторий содержит простую конфигурацию Docker, включающую:
 
-- **Prosody** – XMPP server
-- **Coturn** – TURN/STUN server
-- **Nginx** – serves the web client and proxies BOSH/WebSocket
-- **Converse.js** – in-browser XMPP client loaded from CDN
+- **Prosody** — XMPP-сервер
+- **Coturn** — сервер TURN/STUN
+- **Nginx** — выдаёт веб-клиент и проксирует BOSH/WebSocket
+- **Converse.js** — XMPP-клиент в браузере, подключается из CDN
 
-## Usage
+## Использование
 
-1. Ensure Docker and Docker Compose are installed.
-2. Start services:
-
+1. Установите Docker и Docker Compose.
+2. Запустите сервисы:
    ```bash
    docker compose up -d
    ```
-
-3. Create an XMPP admin user (inside the `prosody` container):
-
+3. Создайте администратора XMPP (внутри контейнера `prosody`):
    ```bash
    docker compose exec prosody prosodyctl register admin localhost password
    ```
+4. Откройте <http://localhost> в браузере и войдите через интерфейс Converse.js.
+5. Админ-панель Prosody доступна по адресу <https://localhost:5281/admin>; войдите пользователем `admin@localhost` (браузер предупредит о самоподписанном сертификате).
 
-4. Open <http://localhost> in a browser and log in with the Converse.js interface.
-
-5. Visit the Prosody admin interface at <https://localhost:5281/admin> and authenticate with the `admin@localhost` account (browser will warn about the self-signed certificate).
-
-The configuration uses the shared secret `changeme` for Prosody ↔ Coturn auth; change it for production.
+Общая секретная фраза `changeme` используется для авторизации Prosody ↔ Coturn; замените её в продакшене.
