@@ -5,7 +5,7 @@
 - **Prosody** — XMPP-сервер
 - **Coturn** — сервер TURN/STUN
 - **Nginx** — выдаёт веб-клиент и проксирует BOSH/WebSocket
-- **Converse.js** — XMPP-клиент в браузере, подключается из CDN
+- **Converse.js** — XMPP-клиент в браузере (интерфейс по умолчанию на русском), подключается из CDN
 
 ## Использование
 
@@ -18,7 +18,7 @@
    ```bash
    docker compose exec prosody prosodyctl register admin localhost password
    ```
-4. Откройте <http://localhost> в браузере и войдите через интерфейс Converse.js.
+4. Откройте <http://localhost> в браузере и войдите через русифицированный интерфейс Converse.js.
 5. Админ-панель Prosody доступна по адресу <https://localhost:5281/admin>; войдите пользователем `admin@localhost` (браузер предупредит о самоподписанном сертификате).
 
 Общая секретная фраза `changeme` используется для авторизации Prosody ↔ Coturn; замените её в продакшене.

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <title>XMPP Chat</title>
+  <title>Чат XMPP</title>
   <link rel="stylesheet" href="https://cdn.conversejs.org/dist/converse.min.css" />
   <script src="https://cdn.conversejs.org/dist/converse.min.js"></script>
 </head>
@@ -11,7 +11,9 @@
     converse.initialize({
       bosh_service_url: '/http-bind',
       websocket_url: 'ws://'+location.host+'/xmpp-websocket',
-      view_mode: 'fullscreen'
+      view_mode: 'fullscreen',
+      i18n: 'ru',
+      locales_url: 'https://cdn.conversejs.org/dist/locales'
     });
   </script>
 </body>
