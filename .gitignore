@@ -1,1 +1,3 @@
 web/dist/
+config/certs/*
+!config/certs/.gitkeep

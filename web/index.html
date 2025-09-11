@@ -9,12 +9,13 @@
 </head>
 <body>
   <script>
+    const wsScheme = location.protocol === 'https:' ? 'wss://' : 'ws://';
     converse.initialize({
       bosh_service_url: '/http-bind',
-      websocket_url: 'ws://' + location.host + '/xmpp-websocket',
+      websocket_url: wsScheme + location.host + '/xmpp-websocket',
       view_mode: 'fullscreen',
       i18n: 'ru'
     });
-  </script>
-</body>
+    </script>
+  </body>
 </html>

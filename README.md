@@ -4,7 +4,7 @@
 
 - **Prosody** — XMPP-сервер
 - **Coturn** — сервер TURN/STUN
-- **Nginx** — отдаёт начальную страницу и проксирует BOSH/WebSocket и админку, открывая порты 80 и 443
+- **Nginx** — отдаёт начальную страницу и проксирует BOSH/WebSocket и админку, открывая порты 80 и 443, обслуживая HTTPS
 - **Converse.js** — XMPP‑клиент в браузере, подгружается из публичного CDN
 
 ## Использование
@@ -14,11 +14,11 @@
    ```bash
    docker compose config
    ```
-3. Запустите сервисы (образ Prosody уже содержит модули `turncredentials`, `admin_web` и готовые аккаунты):
+3. Поместите TLS‑сертификаты `fullchain.pem` и `privkey.pem` в каталог `config/certs/` — они будут смонтированы в контейнер Nginx по пути `/etc/nginx/certs/`.
+4. Запустите сервисы (образ Prosody уже содержит модули `turncredentials`, `admin_web` и готовые аккаунты):
    ```bash
    docker compose up -d
    ```
-4. Веб‑клиент доступен на <http://xmpp.cg-formula.ru>. Скрипты Converse.js загружаются из CDN, интерфейс по умолчанию русифицирован. Порт 443 также проброшен на тот же сервис, что удобно для внешнего HTTPS‑прокси. Войдите тестовым пользователем `user@cg-formula.ru` с паролем `userpass`.
-5. Админ‑панель Prosody доступна на <http://xmpp.cg-formula.ru/admin>. Для входа используйте `admin@cg-formula.ru` / `adminpass`.
+5. Веб‑клиент и админ‑панель доступны по HTTPS на <https://xmpp.cg-formula.ru> и <https://xmpp.cg-formula.ru/admin>. Скрипты Converse.js загружаются из CDN, интерфейс по умолчанию русифицирован. Войдите тестовым пользователем `user@cg-formula.ru` с паролем `userpass` или администратором `admin@cg-formula.ru` / `adminpass`.
 
 Общая секретная фраза `changeme` используется для авторизации Prosody ↔ Coturn, а стандартные пароли `adminpass`/`userpass` предназначены только для тестов — замените их перед боевым использованием.
