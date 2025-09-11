@@ -1,6 +1,6 @@
 admins = { "admin@localhost" }
 
-plugin_paths = { "/usr/local/lib/prosody/modules" }
+plugin_paths = { "/usr/lib/prosody/modules", "/usr/local/lib/prosody/modules" }
 
 modules_enabled = {
   "bosh";
