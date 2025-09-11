@@ -1,0 +1,2 @@
+FROM prosody/prosody:latest
+RUN prosodyctl install --server=https://modules.prosody.im/rocks/ turncredentials admin_web

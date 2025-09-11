@@ -1,5 +1,7 @@
 admins = { "admin@localhost" }
 
+plugin_paths = { "/usr/local/lib/prosody/modules" }
+
 modules_enabled = {
   "bosh";
   "websocket";
@@ -14,6 +16,5 @@ turncredentials_port = 3478
 c2s_require_encryption = false
 
 http_ports = { 5280 }
-https_ports = { 5281 }
 
 VirtualHost "localhost"
