@@ -4,8 +4,8 @@
 
 - **Prosody** — XMPP-сервер
 - **Coturn** — сервер TURN/STUN
-- **Nginx** — выдаёт веб-клиент и проксирует BOSH/WebSocket
-- **Converse.js** — XMPP-клиент в браузере (интерфейс по умолчанию на русском), подключается из CDN
+- **Nginx** — выдаёт веб-клиент и проксирует BOSH/WebSocket и админку
+- **Converse.js** — XMPP-клиент в браузере (интерфейс по умолчанию на русском)
 
 ## Использование
 
@@ -14,15 +14,11 @@
    ```bash
    docker compose config
    ```
-3. Запустите сервисы (образ Prosody будет собран с модулями `turncredentials` и `admin_web`):
+3. Запустите сервисы (образ Prosody уже содержит модули `turncredentials`, `admin_web` и готовые аккаунты):
    ```bash
    docker compose up -d
    ```
-4. Создайте администратора XMPP (внутри контейнера `prosody`):
-   ```bash
-   docker compose exec prosody prosodyctl register admin localhost password
-   ```
-5. Откройте <http://localhost> в браузере и войдите через русифицированный интерфейс Converse.js.
-6. Админ-панель Prosody доступна по адресу <http://localhost:5280/admin>; войдите пользователем `admin@localhost`.
+4. Веб‑клиент доступен на <http://localhost>. Войдите тестовым пользователем `user@localhost` с паролем `userpass`.
+5. Админ‑панель Prosody проксируется по адресу <http://localhost/admin>. Для входа используйте `admin@localhost` / `adminpass`.
 
-Общая секретная фраза `changeme` используется для авторизации Prosody ↔ Coturn; замените её в продакшене.
+Общая секретная фраза `changeme` используется для авторизации Prosody ↔ Coturn, а стандартные пароли `adminpass`/`userpass` предназначены только для тестов — замените их перед боевым использованием.

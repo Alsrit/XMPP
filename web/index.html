@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <title>Чат XMPP</title>
-  <link rel="stylesheet" href="https://cdn.conversejs.org/dist/converse.min.css" />
-  <script src="https://cdn.conversejs.org/dist/converse.min.js"></script>
+  <link rel="stylesheet" href="dist/converse.min.css" />
+  <script src="dist/converse.min.js"></script>
+  <script src="dist/locales/ru-LC_MESSAGES-converse-po.js"></script>
 </head>
 <body>
   <script>
     converse.initialize({
       bosh_service_url: '/http-bind',
-      websocket_url: 'ws://'+location.host+'/xmpp-websocket',
+      websocket_url: 'ws://' + location.host + '/xmpp-websocket',
       view_mode: 'fullscreen',
-      i18n: 'ru',
-      locales_url: 'https://cdn.conversejs.org/dist/locales'
+      i18n: 'ru'
     });
   </script>
 </body>

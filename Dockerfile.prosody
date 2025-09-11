@@ -1,2 +1,5 @@
 FROM prosody/prosody:latest
-RUN prosodyctl install --server=https://modules.prosody.im/rocks/ turncredentials admin_web
+COPY config/prosody.cfg.lua /etc/prosody/prosody.cfg.lua
+RUN prosodyctl install --server=https://modules.prosody.im/rocks/ turncredentials admin_web \
+ && prosodyctl register user localhost userpass \
+ && prosodyctl register admin localhost adminpass
