@@ -15,7 +15,8 @@ RUN apt-get update -qq && \
 # Fetch admin_web module and static assets
 COPY scripts/fetch_admin_web.sh /tmp/fetch_admin_web.sh
 RUN bash /tmp/fetch_admin_web.sh && \
-    cp -a modules/admin_web /usr/local/lib/prosody/modules/ && \
+    mkdir -p /usr/lib/prosody/modules && \
+    cp -a modules/admin_web /usr/lib/prosody/modules/ && \
     rm -rf modules /tmp/fetch_admin_web.sh
 
 COPY prosody/entrypoint.sh /entrypoint.sh
