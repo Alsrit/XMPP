@@ -1,0 +1,45 @@
+services:
+  prosody:
+    build: ./prosody
+    container_name: xmpp-prosody
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./modules/admin_web:/usr/local/lib/prosody/modules/admin_web:ro
+    ports:
+      - "5222:5222"
+      - "5269:5269"
+      - "${PROSODY_HTTP_PORT:-5280}:5280"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:${PROSODY_HTTP_PORT:-5280}/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  web:
+    image: nginx:alpine
+    container_name: xmpp-web
+    depends_on:
+      prosody:
+        condition: service_healthy
+    volumes:
+      - ./web/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "${HTTP_PORT:-80}:80"
+
+  coturn:
+    image: coturn/coturn:latest
+    container_name: xmpp-coturn
+    restart: unless-stopped
+    command:
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --fingerprint
+      - --lt-cred-mech
+      - --use-auth-secret
+      - --static-auth-secret=${TURN_SECRET}
+      - --realm=${XMPP_DOMAIN}
+      - --listening-port=3478
+      - --external-ip
+    network_mode: "host"
