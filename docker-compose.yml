@@ -42,5 +42,4 @@ services:
       - --static-auth-secret=${TURN_SECRET}
       - --realm=${XMPP_DOMAIN}
       - --listening-port=3478
-      - --external-ip
     network_mode: "host"
