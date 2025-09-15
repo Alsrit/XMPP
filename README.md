@@ -20,3 +20,6 @@ docker compose exec prosody prosodyctl register admin $XMPP_DOMAIN 'Strong#Passw
 #   Health (nginx): http://<host>:$HTTP_PORT/health
 #   Prosody health: docker compose exec prosody wget -qO- http://localhost:$PROSODY_HTTP_PORT/health
 ```
+
+> **Note:** Running this stack requires a Docker daemon with permission to adjust networking (IPv4 forwarding and iptables). In restricted or rootless environments where these capabilities are unavailable, `docker compose up` will fail to start the services.
+
