@@ -18,8 +18,8 @@ RUN bash /tmp/fetch_admin_web.sh && \
     cp -a modules/admin_web /usr/local/lib/prosody/modules/ && \
     rm -rf modules /tmp/fetch_admin_web.sh
 
-COPY entrypoint.sh /entrypoint.sh
-COPY prosody.cfg.lua.template /etc/prosody/prosody.cfg.lua.template
+COPY prosody/entrypoint.sh /entrypoint.sh
+COPY prosody/prosody.cfg.lua.template /etc/prosody/prosody.cfg.lua.template
 RUN chmod +x /entrypoint.sh
 
 EXPOSE 5222 5269 5280
