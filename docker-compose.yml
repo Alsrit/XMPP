@@ -1,11 +1,11 @@
 services:
   prosody:
-    build: ./prosody
+    build:
+      context: .
+      dockerfile: prosody/Dockerfile
     container_name: xmpp-prosody
     env_file: .env
     restart: unless-stopped
-    volumes:
-      - ./modules/admin_web:/usr/local/lib/prosody/modules/admin_web:ro
     ports:
       - "5222:5222"
       - "5269:5269"
@@ -24,6 +24,7 @@ services:
         condition: service_healthy
     volumes:
       - ./web/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./web/index.html:/usr/share/nginx/html/index.html:ro
     ports:
       - "${HTTP_PORT:-80}:80"
 
