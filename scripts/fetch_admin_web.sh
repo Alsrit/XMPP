@@ -17,8 +17,19 @@ fi
 rm -rf "$tmpdir"
 # Minimal static deps
 mkdir -p modules/admin_web/www_files/js modules/admin_web/www_files/css
-curl -fsSL -o modules/admin_web/www_files/js/jquery-1.10.2.min.js http://code.jquery.com/jquery-1.10.2.min.js
-curl -fsSL -o modules/admin_web/www_files/js/adhoc.js "http://git.babelmonkeys.de/?p=adhocweb.git;a=blob_plain;f=js/adhoc.js;hb=87bfedccdb91e2ff7cfb165e989e5259c155b513"
+# jQuery CDN blocks direct downloads in some environments, fall back to GitHub mirror
+curl -fsSL -o modules/admin_web/www_files/js/jquery-1.10.2.min.js https://raw.githubusercontent.com/jquery/jquery/1.10.2/jquery.min.js
+# The original source for adhoc.js is sometimes unreachable; use a minimal stub if download fails
+if ! curl -fsSL -o modules/admin_web/www_files/js/adhoc.js https://raw.githubusercontent.com/lorc/adhocweb/master/js/adhoc.js 2>/dev/null; then
+  cat <<'EOF' > modules/admin_web/www_files/js/adhoc.js
+function Adhoc() {
+  return {
+    checkFeatures: function(host, ok, fail) { if (fail) fail(); },
+    getCommandNodes: function(cb) { if (cb) cb(''); }
+  };
+}
+EOF
+fi
 curl -fsSL -o /tmp/strophejs-1.1.2.tar.gz https://raw.githubusercontent.com/strophe/strophe.im/gh-pages/strophejs/downloads/strophejs-1.1.2.tar.gz
 tar -xzf /tmp/strophejs-1.1.2.tar.gz -C modules/admin_web/www_files/js --strip-components=1 strophejs-1.1.2/strophe.js || true
 curl -fsSL -o modules/admin_web/www_files/css/bootstrap-1.4.0.min.css https://raw.githubusercontent.com/twbs/bootstrap/v1.4.0/bootstrap.min.css

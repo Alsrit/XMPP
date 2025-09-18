@@ -19,7 +19,7 @@ modules_enabled = {
 }
 
 http_ports = { ${PROSODY_HTTP_PORT} }
-http_files_dir = "/usr/local/lib/prosody/modules/admin_web/www_files"
+http_files_dir = "/usr/lib/prosody/modules/admin_web/www_files"
 http_paths = { files = "/admin/static" }
 
 turn_external_host = "${TURN_HOST}"
